@@ -78,7 +78,14 @@ export function ProductDetailPage() {
             {product.inStock ? `Disponible (${product.availableStock} ${product.unit})` : 'Agotado por ahora'}
           </p>
 
-          {product.description && <p className="mt-5 leading-relaxed whitespace-pre-line text-foreground/90">{product.description}</p>}
+          {product.description && (
+            <>
+              <p className="mt-5 leading-relaxed whitespace-pre-line text-foreground/90">{product.description}</p>
+              <p className="mt-2 text-xs text-muted-foreground">
+                Producto natural de apoyo; no reemplaza el diagnóstico ni el tratamiento médico. Si está embarazada, en lactancia o toma medicamentos, consulte a su médico.
+              </p>
+            </>
+          )}
 
           {product.inStock && (
             <div className="mt-6 space-y-3">

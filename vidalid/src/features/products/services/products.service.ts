@@ -184,6 +184,23 @@ export async function uploadProductImage(file: File): Promise<string> {
   return path
 }
 
+/** Todos los productos (activos e inactivos) para relacionarlos con imágenes. */
+export async function listImageTargets(): Promise<{ id: string; sku: string; name: string; imagePath: string | null }[]> {
+  const { data, error } = await supabase
+    .from('products')
+    .select('id, sku, name, image_path')
+    .order('sku')
+    .returns<{ id: string; sku: string; name: string; image_path: string | null }[]>()
+  if (error) throw error
+  return data.map((row) => ({ id: row.id, sku: row.sku, name: row.name, imagePath: row.image_path }))
+}
+
+/** Cambia solo la imagen de un producto (subida masiva). */
+export async function setProductImage(id: string, imagePath: string): Promise<void> {
+  const { error } = await supabase.from('products').update({ image_path: imagePath }).eq('id', id)
+  if (error) throw error
+}
+
 /** Borra una imagen que ya no se usa. Si falla, no interrumpe la operación principal. */
 export async function deleteProductImage(path: string): Promise<void> {
   await supabase.storage.from(BUCKET).remove([path])

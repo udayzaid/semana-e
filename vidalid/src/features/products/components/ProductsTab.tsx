@@ -1,4 +1,4 @@
-import { AlertTriangle, PackagePlus, Pencil, Power, PowerOff, Search, Trash2 } from 'lucide-react'
+import { AlertTriangle, ImageUp, PackagePlus, Pencil, Power, PowerOff, Search, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { ConfirmDialog } from '@/components/shared/ConfirmDialog'
@@ -14,6 +14,7 @@ import { formatBolivianos } from '@/lib/utils'
 import { useCategories } from '../hooks/useCategories'
 import { useDeleteProduct, useProducts, useToggleProduct } from '../hooks/useProducts'
 import type { Product, ProductStatusFilter } from '../types'
+import { BulkImageDialog } from './BulkImageDialog'
 import { ProductFormDialog } from './ProductFormDialog'
 import { ProductThumb } from './ProductThumb'
 import { StockBadge } from './StockBadge'
@@ -40,6 +41,7 @@ export function ProductsTab() {
   const [formKey, setFormKey] = useState(0)
   const [toggling, setToggling] = useState<Product | null>(null)
   const [deleting, setDeleting] = useState<Product | null>(null)
+  const [bulkOpen, setBulkOpen] = useState(false)
 
   const debouncedSearch = useDebouncedValue(search)
   const categories = useCategories()
@@ -142,6 +144,9 @@ export function ProductsTab() {
             className="lg:w-44"
           />
         </div>
+        <Button variant="outline" onClick={() => setBulkOpen(true)} className="h-9">
+          <ImageUp /> Subir imágenes
+        </Button>
         <Button onClick={openCreate} className="h-9" disabled={!hasCategories}>
           <PackagePlus /> Nuevo producto
         </Button>
@@ -255,6 +260,8 @@ export function ProductsTab() {
         </Table>
         <Pagination page={page} pageSize={PAGE_SIZE} total={products.data?.total ?? 0} onPageChange={setPage} />
       </div>
+
+      <BulkImageDialog open={bulkOpen} onOpenChange={setBulkOpen} />
 
       <ProductFormDialog key={formKey} open={formOpen} onOpenChange={setFormOpen} product={editing} categories={categories.data ?? []} />
 
